@@ -1,0 +1,24 @@
+{
+  "name": "proxy-deepseek",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run index.ts --watch",
+    "build:win": "bun build index.ts --compile --target=bun-windows-x64 --outfile=dist/win/proxy-deepseek.exe",
+    "build:mac-m1": "bun build index.ts --compile --target=bun-darwin-arm64 --outfile=dist/mac-m1/proxy-deepseek",
+    "build:mac-x64": "bun build index.ts --compile --target=bun-darwin-x64 --outfile=dist/mac-x64/proxy-deepseek",
+    "build:all": "bun run build:win && bun run build:mac-m1 && bun run build:mac-x64"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/js-yaml": "^4.0.9"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "openai": "^6.1.0"
+  }
+}
